@@ -2,15 +2,17 @@ const express = require("express");
 const mongoose = require("mongoose");
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = 3000;
 
 // Middleware
 app.use(express.static(__dirname + "/public"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// MongoDB (Docker Compose passes MONGO_URL)
-mongoose.connect(process.env.MONGO_URL);
+
+const MONGODB_URI = "mongodb://mongodb:27017/tasksDB";
+
+mongoose.connect(MONGODB_URI);
 
 mongoose.connection.on("connected", () => {
     console.log("Connected to MongoDB");

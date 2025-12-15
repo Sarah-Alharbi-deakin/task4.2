@@ -1,6 +1,9 @@
 const mongoose = require("mongoose");
 
-mongoose.connect(process.env.MONGO_URL);
+
+const MONGODB_URI = "mongodb://mongodb:27017/tasksDB";
+
+mongoose.connect(MONGODB_URI);
 
 const TaskSchema = new mongoose.Schema({
   title: String,
